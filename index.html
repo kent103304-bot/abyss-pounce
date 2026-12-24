@@ -4,11 +4,11 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>深海喵彈 Abyss Pounce</title>
-		<meta name="description" content="接住落下的貓，反擊海王！像素風 Roguelite，用電腦的瀏覽器打開就能玩，免費。">
+		<meta name="description" content="接住落下的貓，反擊海王！像素風 Roguelite，電腦和手機打開就能玩，免費。">
 		<meta property="og:type" content="website">
 		<meta property="og:locale" content="zh_TW">
 		<meta property="og:title" content="深海喵彈 Abyss Pounce">
-		<meta property="og:description" content="接住落下的貓，反擊海王！像素風 Roguelite，用電腦的瀏覽器打開就能玩，免費。">
+		<meta property="og:description" content="接住落下的貓，反擊海王！像素風 Roguelite，電腦和手機打開就能玩，免費。">
 		<meta property="og:url" content="https://kent103304-bot.github.io/abyss-pounce/">
 		<meta property="og:image" content="https://kent103304-bot.github.io/abyss-pounce/preview.png">
 		<meta property="og:image:width" content="920">
@@ -16,8 +16,8 @@
 		<meta name="twitter:card" content="summary_large_image">
 		<style>
 html, body, #canvas { margin: 0; padding: 0; border: 0; }
-body { background: #000; color: #f4fcff; overflow: hidden; touch-action: none; }
-#canvas { display: block; }
+body { background: #000; color: #f4fcff; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+#canvas { display: block; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #canvas:focus { outline: none; }
 
 #status {
@@ -53,12 +53,8 @@ body { background: #000; color: #f4fcff; overflow: hidden; touch-action: none; }
 #notice small { display: block; margin-top: 10px; color: #96c8e0; font-size: 13px; overflow-wrap: anywhere; }
 .failed #bar, .failed #label { display: none; }
 
-/* Only for phones and tablets without a mouse. */
-#hint, #turn { display: none; margin: 0 20px; color: #96c8e0; font-size: 14px; }
-@media (hover: none) and (pointer: coarse) {
-	#hint { display: block; }
-	.failed #hint { display: none; }
-}
+/* Only for phones and tablets held upright. */
+#turn { display: none; }
 @media (hover: none) and (pointer: coarse) and (orientation: portrait) {
 	#turn {
 		display: block;
@@ -87,7 +83,6 @@ body { background: #000; color: #f4fcff; overflow: hidden; touch-action: none; }
 			<img id="pilot" alt="" src="data:image/png;base64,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">
 			<div id="bar"><div id="fill"></div></div>
 			<div id="label" role="status">載入中</div>
-			<div id="hint">建議用電腦的滑鼠和鍵盤玩。手機也打得開，但海王戰還不好操作。</div>
 			<div id="notice" role="alert"></div>
 		</div>
 		<div id="turn">把手機轉成橫的，畫面會大很多</div>
@@ -271,8 +266,16 @@ window.abyssDeck = (function () {
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3387028,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3395632,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+
+// ---- phones -----------------------------------------------------------------
+// Full screen turns the picture sideways by itself where the browser allows it.
+document.addEventListener('fullscreenchange', function () {
+	if (document.fullscreenElement && window.matchMedia('(pointer: coarse)').matches && screen.orientation && screen.orientation.lock) {
+		screen.orientation.lock('landscape').catch(function () {});
+	}
+});
 
 // ---- loading ----------------------------------------------------------------
 (function () {

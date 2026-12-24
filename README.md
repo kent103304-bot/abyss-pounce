@@ -1,6 +1,6 @@
 # 深海喵彈 Abyss Pounce
 
-接住落下的貓，反擊海王！像素風 Roguelite，在電腦的瀏覽器打開就能玩：
+接住落下的貓，反擊海王！像素風 Roguelite，在電腦或手機的瀏覽器打開就能玩：
 
 **https://kent103304-bot.github.io/abyss-pounce/**
 
